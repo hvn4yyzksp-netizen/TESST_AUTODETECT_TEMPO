@@ -1,0 +1,149 @@
+menu "Tempo Auto-Detect"
+
+    config TEMPO_BOARD_NAME
+        string "Board name"
+        default "ES3C28P"
+
+    choice TEMPO_AUDIO_INPUT
+        prompt "Audio input path"
+        default TEMPO_AUDIO_INPUT_ES8311
+
+        config TEMPO_AUDIO_INPUT_ADC
+            bool "ADC microphone"
+
+        config TEMPO_AUDIO_INPUT_ES8311
+            bool "ES8311 codec microphone"
+    endchoice
+
+    config TEMPO_ONBOARD_MIC_ADC_CHANNEL
+        int "ADC1 microphone channel"
+        range 0 9
+        default 0
+
+    config TEMPO_AUDIO_ADC_ATTENUATION_DB
+        int "ADC attenuation (dB)"
+        range 0 12
+        default 12
+
+    config TEMPO_AUDIO_ADC_RAW_MIDPOINT
+        int "ADC raw midpoint"
+        range 0 4095
+        default 2048
+
+    menu "ES8311 Codec"
+
+        config TEMPO_CODEC_I2C_PORT
+            int "Codec I2C port"
+            range 0 1
+            default 0
+
+        config TEMPO_CODEC_I2C_SDA
+            int "Codec I2C SDA GPIO"
+            range -1 48
+            default 16
+
+        config TEMPO_CODEC_I2C_SCL
+            int "Codec I2C SCL GPIO"
+            range -1 48
+            default 15
+
+        config TEMPO_CODEC_I2S_PORT
+            int "Codec I2S port"
+            range 0 1
+            default 0
+
+        config TEMPO_CODEC_I2S_MCLK
+            int "Codec I2S MCLK GPIO"
+            range -1 48
+            default 4
+
+        config TEMPO_CODEC_I2S_BCLK
+            int "Codec I2S BCLK GPIO"
+            range -1 48
+            default 5
+
+        config TEMPO_CODEC_I2S_WS
+            int "Codec I2S WS GPIO"
+            range -1 48
+            default 7
+
+        config TEMPO_CODEC_I2S_DOUT
+            int "Codec I2S DOUT GPIO"
+            range -1 48
+            default 8
+
+        config TEMPO_CODEC_I2S_DIN
+            int "Codec I2S DIN GPIO"
+            range -1 48
+            default 6
+
+        config TEMPO_CODEC_MIC_GAIN_DB
+            int "Codec microphone gain (dB)"
+            range 0 42
+            default 24
+
+        config TEMPO_CODEC_DIGITAL_MIC
+            bool "Codec uses digital microphone input"
+            default n
+
+        config TEMPO_CODEC_NO_DAC_REF
+            bool "Disable DAC reference on codec ADC path"
+            default y
+
+    endmenu
+
+    menu "Display"
+
+        config TEMPO_LCD_WIDTH
+            int "LCD width"
+            range 1 480
+            default 240
+
+        config TEMPO_LCD_HEIGHT
+            int "LCD height"
+            range 1 480
+            default 320
+
+        config TEMPO_LCD_SPI_HOST
+            int "SPI host id"
+            range 0 3
+            default 2
+
+        config TEMPO_LCD_PIN_CS
+            int "LCD chip select GPIO"
+            range -1 48
+            default 10
+
+        config TEMPO_LCD_PIN_DC
+            int "LCD data/command GPIO"
+            range -1 48
+            default 46
+
+        config TEMPO_LCD_PIN_SCK
+            int "LCD SPI clock GPIO"
+            range -1 48
+            default 12
+
+        config TEMPO_LCD_PIN_MOSI
+            int "LCD SPI MOSI GPIO"
+            range -1 48
+            default 11
+
+        config TEMPO_LCD_PIN_MISO
+            int "LCD SPI MISO GPIO"
+            range -1 48
+            default 13
+
+        config TEMPO_LCD_PIN_BACKLIGHT
+            int "LCD backlight GPIO"
+            range -1 48
+            default 45
+
+        config TEMPO_LCD_PIXEL_CLOCK_HZ
+            int "LCD SPI pixel clock (Hz)"
+            range 1000000 80000000
+            default 40000000
+
+    endmenu
+
+endmenu
